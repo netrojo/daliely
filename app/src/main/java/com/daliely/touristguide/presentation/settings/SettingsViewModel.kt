@@ -37,7 +37,12 @@ class SettingsViewModel @Inject constructor(
         settingsRepository.themeMode,
         _cacheCleared
     ) { lang, theme, cleared ->
-        SettingsUiState(language = lang, themeMode = theme, cacheClearedMessage = cleared)
+        SettingsUiState(
+            language = lang,
+            themeMode = theme,
+            apiKeyConfigured = GeoapifyApiConfig.hasApiKey(),
+            cacheClearedMessage = cleared
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState())
 
     fun setLanguage(language: AppLanguage) {

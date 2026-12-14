@@ -17,7 +17,6 @@ val localProperties = Properties().apply {
 }
 
 val geoapifyApiKey: String = (localProperties.getProperty("GEOAPIFY_API_KEY") ?: "").trim()
-val isCi = System.getenv("CI") == "true"
 val requireGeoapifyKey = (project.findProperty("requireGeoapifyKey") as String?)?.toBoolean() ?: false
 
 android {
@@ -75,7 +74,7 @@ tasks.register("checkGeoapifyKey") {
     doLast {
         if (geoapifyApiKey.isBlank() || geoapifyApiKey == "PUT_YOUR_GEOAPIFY_KEY_HERE") {
             val message = "GEOAPIFY_API_KEY is missing. Add it to local.properties (see local.properties.example)."
-            if (requireGeoapifyKey && !isCi) {
+            if (requireGeoapifyKey) {
                 throw GradleException(message)
             } else {
                 logger.warn("WARNING: $message Live Geoapify features will show a configuration error until a key is provided.")

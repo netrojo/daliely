@@ -37,7 +37,7 @@ object GeoapifyNetworkModule {
         // Only add key for Geoapify hosts
         val url = if (originalUrl.host.contains("geoapify.com")) {
             originalUrl.newBuilder()
-                .addQueryParameter("apiKey", GeoapifyApiConfig.apiKey())
+                .addQueryParameter("apiKey", GeoapifyApiConfig.normalizedApiKey())
                 .build()
         } else originalUrl
         chain.proceed(original.newBuilder().url(url).build())

@@ -29,22 +29,28 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Verify Geoapify API key secret
+        env:
+          GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
+        run: |
+          if [ -z "${GEOAPIFY_API_KEY//[$' \t\n\r']/}" ]; then
+            echo "::error::GEOAPIFY_API_KEY repository secret is missing or blank. Add it in Settings > Secrets and variables > Actions, then rerun this workflow."
+            exit 1
+          fi
+          echo "Geoapify API key secret is present (length ${#GEOAPIFY_API_KEY})."
+
       - name: Create local.properties
+        env:
+          GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-          # Optional: provide GEOAPIFY_API_KEY via GitHub secret for builds that need it.
-          # Do not echo the key value.
-          if [ -n "${{ secrets.GEOAPIFY_API_KEY }}" ]; then
-            echo "GEOAPIFY_API_KEY=${{ secrets.GEOAPIFY_API_KEY }}" >> local.properties
-          else
-            echo "GEOAPIFY_API_KEY=" >> local.properties
-          fi
+          printf 'GEOAPIFY_API_KEY=%s\n' "$GEOAPIFY_API_KEY" >> local.properties
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: ./gradlew testDebugUnitTest -PrequireGeoapifyKey=true --stacktrace
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug -PrequireGeoapifyKey=true --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
