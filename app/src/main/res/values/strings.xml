@@ -1,0 +1,165 @@
+<resources>
+    <string name="app_name">Daliely</string>
+    <string name="app_name_ar">دليلي</string>
+    <string name="tagline">Your smart tourist guide</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_planner">Trips</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- General -->
+    <string name="loading">Loading…</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="search_hint">Search for a place or city…</string>
+    <string name="no_results">No results found</string>
+    <string name="offline">Offline</string>
+    <string name="offline_message">You are offline. Showing saved data when available.</string>
+    <string name="missing_api_key">Geoapify API key is missing</string>
+    <string name="missing_api_key_message">Add GEOAPIFY_API_KEY to local.properties (see local.properties.example) then rebuild the app.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">Network error. Check your connection.</string>
+    <string name="error_location">Could not get your location.</string>
+    <string name="error_route">Could not calculate route.</string>
+    <string name="meters">m</string>
+    <string name="kilometers">km</string>
+    <string name="minutes">min</string>
+    <string name="hours">h</string>
+    <string name="straight_line">straight line</string>
+    <string name="by_road">by road</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Discover places around you</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_nearby">Nearby</string>
+    <string name="home_recent">Recently viewed</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_use_my_location">Use my location</string>
+    <string name="home_manual_location">Choose a location</string>
+
+    <!-- Explore / Map -->
+    <string name="explore_title">Explore map</string>
+    <string name="my_location">My location</string>
+    <string name="map_attribution">© OpenStreetMap contributors © Geoapify</string>
+    <string name="select_location">Select location</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_empty">Search for cities, landmarks, or addresses</string>
+    <string name="search_results">Search results</string>
+
+    <!-- Categories -->
+    <string name="categories_title">Categories</string>
+    <string name="cat_attractions">Tourist attractions</string>
+    <string name="cat_historic">Historical landmarks</string>
+    <string name="cat_museums">Museums</string>
+    <string name="cat_parks">Parks</string>
+    <string name="cat_restaurants">Restaurants</string>
+    <string name="cat_cafes">Cafes</string>
+    <string name="cat_hotels">Hotels</string>
+    <string name="cat_hospitals">Hospitals</string>
+    <string name="cat_pharmacies">Pharmacies</string>
+    <string name="cat_transport">Public transport</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_public">Public facilities</string>
+
+    <!-- Place details -->
+    <string name="place_details">Place details</string>
+    <string name="address">Address</string>
+    <string name="category">Category</string>
+    <string name="coordinates">Coordinates</string>
+    <string name="distance">Distance</string>
+    <string name="phone">Phone</string>
+    <string name="website">Website</string>
+    <string name="opening_hours">Opening hours</string>
+    <string name="description">Description</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="add_to_trip">Add to trip</string>
+    <string name="show_on_map">Show on map</string>
+    <string name="get_directions">Get directions</string>
+    <string name="open_in_maps">Open in external maps</string>
+    <string name="no_phone">Phone not available</string>
+    <string name="no_website">Website not available</string>
+    <string name="no_hours">Opening hours not available</string>
+    <string name="no_description">No description available</string>
+    <string name="no_image">No image available</string>
+    <string name="image_source">Image: Wikimedia Commons</string>
+
+    <!-- Planner -->
+    <string name="planner_title">Trip planner</string>
+    <string name="planner_empty">No trips yet. Create your first trip.</string>
+    <string name="create_trip">Create trip</string>
+    <string name="trip_name">Trip name</string>
+    <string name="trip_name_hint">e.g. Cairo day 1</string>
+    <string name="trip_places">Places</string>
+    <string name="trip_no_places">No places added yet. Add places from place details.</string>
+    <string name="trip_saved">Trip saved</string>
+    <string name="trip_deleted">Trip deleted</string>
+    <string name="optimize_order">Optimize order (nearest neighbor)</string>
+    <string name="calculate_route">Calculate route</string>
+    <string name="route_details">Route details</string>
+    <string name="total_distance">Total distance</string>
+    <string name="total_time">Estimated time</string>
+    <string name="stops">Stops</string>
+    <string name="remove_stop">Remove stop</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="select_trip">Select a trip</string>
+    <string name="add_to_this_trip">Add to this trip</string>
+    <string name="new_trip">New trip</string>
+
+    <!-- Route -->
+    <string name="route_title">Route</string>
+    <string name="route_mode_drive">Drive</string>
+    <string name="route_mode_walk">Walk</string>
+    <string name="route_mode_bike">Bike</string>
+    <string name="route_legs">Route legs</string>
+    <string name="route_no_route">No route calculated yet</string>
+    <string name="route_start">Start</string>
+    <string name="route_end">End</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_empty">No favorites yet. Save places you like.</string>
+    <string name="removed_from_favorites">Removed from favorites</string>
+    <string name="added_to_favorites">Added to favorites</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_ar">Arabic</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_text">Daliely is a tourist guide app powered by Geoapify and OpenStreetMap data. It works without AI services and uses transparent routing and distance calculations.</string>
+    <string name="settings_data_sources">Data sources</string>
+    <string name="settings_data_sources_text">Maps &amp; place data: Geoapify (OpenStreetMap-based). Map rendering: MapLibre. Images (when available): Wikimedia Commons.</string>
+    <string name="settings_attribution">Attribution</string>
+    <string name="settings_attribution_text">© OpenStreetMap contributors. Powered by Geoapify.</string>
+    <string name="settings_clear_cache">Clear cached results</string>
+    <string name="settings_cache_cleared">Cache cleared</string>
+    <string name="settings_api_key_status">API key status</string>
+    <string name="settings_api_key_configured">Configured</string>
+    <string name="settings_api_key_missing">Missing</string>
+
+    <!-- Location permission -->
+    <string name="location_permission_title">Location permission</string>
+    <string name="location_permission_rationale">Daliely needs your location to show nearby places and distances. You can also search manually without granting permission.</string>
+    <string name="grant_permission">Grant permission</string>
+    <string name="not_now">Not now</string>
+</resources>

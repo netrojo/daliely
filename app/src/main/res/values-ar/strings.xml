@@ -1,0 +1,153 @@
+<resources>
+    <string name="app_name">دليلي</string>
+    <string name="app_name_ar">دليلي</string>
+    <string name="tagline">دليلك السياحي الذكي</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_explore">استكشف</string>
+    <string name="nav_search">بحث</string>
+    <string name="nav_planner">رحلاتي</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="edit">تعديل</string>
+    <string name="close">إغلاق</string>
+    <string name="back">رجوع</string>
+    <string name="ok">حسنًا</string>
+    <string name="search_hint">ابحث عن مكان أو مدينة…</string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="offline">غير متصل</string>
+    <string name="offline_message">أنت غير متصل بالإنترنت. سيتم عرض البيانات المحفوظة عند توفرها.</string>
+    <string name="missing_api_key">مفتاح Geoapify مفقود</string>
+    <string name="missing_api_key_message">أضف GEOAPIFY_API_KEY إلى ملف local.properties (راجع local.properties.example) ثم أعد بناء التطبيق.</string>
+    <string name="error_generic">حدث خطأ ما. حاول مرة أخرى.</string>
+    <string name="error_network">خطأ في الشبكة. تحقق من الاتصال.</string>
+    <string name="error_location">تعذر تحديد موقعك.</string>
+    <string name="error_route">تعذر حساب المسار.</string>
+    <string name="meters">م</string>
+    <string name="kilometers">كم</string>
+    <string name="minutes">د</string>
+    <string name="hours">س</string>
+    <string name="straight_line">خط مستقيم</string>
+    <string name="by_road">عبر الطريق</string>
+
+    <string name="home_welcome">اكتشف أماكن حولك</string>
+    <string name="home_categories">الفئات</string>
+    <string name="home_nearby">بالقرب منك</string>
+    <string name="home_recent">شوهدت مؤخرًا</string>
+    <string name="home_see_all">عرض الكل</string>
+    <string name="home_use_my_location">استخدم موقعي</string>
+    <string name="home_manual_location">اختر موقعًا</string>
+
+    <string name="explore_title">استكشف الخريطة</string>
+    <string name="my_location">موقعي</string>
+    <string name="map_attribution">© مساهمو OpenStreetMap © Geoapify</string>
+    <string name="select_location">اختر الموقع</string>
+
+    <string name="search_title">بحث</string>
+    <string name="search_empty">ابحث عن مدن أو معالم أو عناوين</string>
+    <string name="search_results">نتائج البحث</string>
+
+    <string name="categories_title">الفئات</string>
+    <string name="cat_attractions">معالم سياحية</string>
+    <string name="cat_historic">معالم تاريخية</string>
+    <string name="cat_museums">متاحف</string>
+    <string name="cat_parks">حدائق</string>
+    <string name="cat_restaurants">مطاعم</string>
+    <string name="cat_cafes">مقاهي</string>
+    <string name="cat_hotels">فنادق</string>
+    <string name="cat_hospitals">مستشفيات</string>
+    <string name="cat_pharmacies">صيدليات</string>
+    <string name="cat_transport">مواصلات عامة</string>
+    <string name="cat_shopping">تسوق</string>
+    <string name="cat_entertainment">ترفيه</string>
+    <string name="cat_public">مرافق عامة</string>
+
+    <string name="place_details">تفاصيل المكان</string>
+    <string name="address">العنوان</string>
+    <string name="category">الفئة</string>
+    <string name="coordinates">الإحداثيات</string>
+    <string name="distance">المسافة</string>
+    <string name="phone">الهاتف</string>
+    <string name="website">الموقع الإلكتروني</string>
+    <string name="opening_hours">ساعات العمل</string>
+    <string name="description">الوصف</string>
+    <string name="add_to_favorites">إضافة إلى المفضلة</string>
+    <string name="remove_from_favorites">إزالة من المفضلة</string>
+    <string name="add_to_trip">إضافة إلى رحلة</string>
+    <string name="show_on_map">عرض على الخريطة</string>
+    <string name="get_directions">الاتجاهات</string>
+    <string name="open_in_maps">فتح في تطبيق خرائط خارجي</string>
+    <string name="no_phone">رقم الهاتف غير متوفر</string>
+    <string name="no_website">الموقع الإلكتروني غير متوفر</string>
+    <string name="no_hours">ساعات العمل غير متوفرة</string>
+    <string name="no_description">لا يوجد وصف</string>
+    <string name="no_image">لا توجد صورة</string>
+    <string name="image_source">الصورة: ويكيميديا كومنز</string>
+
+    <string name="planner_title">مخطط الرحلات</string>
+    <string name="planner_empty">لا توجد رحلات بعد. أنشئ رحلتك الأولى.</string>
+    <string name="create_trip">إنشاء رحلة</string>
+    <string name="trip_name">اسم الرحلة</string>
+    <string name="trip_name_hint">مثال: يوم في القاهرة</string>
+    <string name="trip_places">الأماكن</string>
+    <string name="trip_no_places">لم تُضف أماكن بعد. أضف أماكن من صفحة تفاصيل المكان.</string>
+    <string name="trip_saved">تم حفظ الرحلة</string>
+    <string name="trip_deleted">تم حذف الرحلة</string>
+    <string name="optimize_order">ترتيب تلقائي (الأقرب أولاً)</string>
+    <string name="calculate_route">احسب المسار</string>
+    <string name="route_details">تفاصيل المسار</string>
+    <string name="total_distance">إجمالي المسافة</string>
+    <string name="total_time">الوقت المتوقع</string>
+    <string name="stops">المحطات</string>
+    <string name="remove_stop">إزالة المحطة</string>
+    <string name="move_up">تحريك لأعلى</string>
+    <string name="move_down">تحريك لأسفل</string>
+    <string name="select_trip">اختر رحلة</string>
+    <string name="add_to_this_trip">أضف إلى هذه الرحلة</string>
+    <string name="new_trip">رحلة جديدة</string>
+
+    <string name="route_title">المسار</string>
+    <string name="route_mode_drive">بالسيارة</string>
+    <string name="route_mode_walk">مشياً</string>
+    <string name="route_mode_bike">دراجة</string>
+    <string name="route_legs">مقاطع المسار</string>
+    <string name="route_no_route">لم يتم حساب مسار بعد</string>
+    <string name="route_start">البداية</string>
+    <string name="route_end">النهاية</string>
+
+    <string name="favorites_title">المفضلة</string>
+    <string name="favorites_empty">لا توجد أماكن مفضلة بعد. احفظ الأماكن التي تعجبك.</string>
+    <string name="removed_from_favorites">تمت الإزالة من المفضلة</string>
+    <string name="added_to_favorites">تمت الإضافة إلى المفضلة</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_ar">العربية</string>
+    <string name="settings_language_en">الإنجليزية</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_system">حسب النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_about_text">دليلي تطبيق دليل سياحي يعتمد على Geoapify وبيانات OpenStreetMap. يعمل بدون خدمات ذكاء اصطناعي ويستخدم حسابات مسافة ومسار واضحة.</string>
+    <string name="settings_data_sources">مصادر البيانات</string>
+    <string name="settings_data_sources_text">الخرائط وبيانات الأماكن: Geoapify (مبنية على OpenStreetMap). عرض الخرائط: MapLibre. الصور (عند توفرها): ويكيميديا كومنز.</string>
+    <string name="settings_attribution">الإسناد</string>
+    <string name="settings_attribution_text">© مساهمو OpenStreetMap. مدعوم بواسطة Geoapify.</string>
+    <string name="settings_clear_cache">مسح النتائج المخزنة مؤقتًا</string>
+    <string name="settings_cache_cleared">تم مسح التخزين المؤقت</string>
+    <string name="settings_api_key_status">حالة مفتاح API</string>
+    <string name="settings_api_key_configured">مُهيأ</string>
+    <string name="settings_api_key_missing">مفقود</string>
+
+    <string name="location_permission_title">إذن الموقع</string>
+    <string name="location_permission_rationale">يحتاج دليلي إلى موقعك لعرض الأماكن القريبة والمسافات. يمكنك أيضًا البحث يدويًا بدون منح الإذن.</string>
+    <string name="grant_permission">منح الإذن</string>
+    <string name="not_now">ليس الآن</string>
+</resources>
