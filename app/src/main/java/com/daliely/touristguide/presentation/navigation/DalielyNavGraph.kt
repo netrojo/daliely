@@ -1,11 +1,16 @@
 package com.daliely.touristguide.presentation.navigation
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.*
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -15,6 +20,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.daliely.touristguide.presentation.categories.CategoriesScreen
+import com.daliely.touristguide.presentation.components.DalielyBottomNavigation
 import com.daliely.touristguide.presentation.explore.ExploreScreen
 import com.daliely.touristguide.presentation.favorites.FavoritesScreen
 import com.daliely.touristguide.presentation.home.HomeScreen
@@ -24,43 +30,50 @@ import com.daliely.touristguide.presentation.routedetails.RouteDetailsScreen
 import com.daliely.touristguide.presentation.search.SearchScreen
 import com.daliely.touristguide.presentation.settings.SettingsScreen
 import com.daliely.touristguide.presentation.splash.SplashScreen
+import com.daliely.touristguide.presentation.theme.DalielyTheme
+import com.daliely.touristguide.presentation.theme.rememberPrefersReducedMotion
 
+@OptIn(ExperimentalAnimationApi::class)
 @Composable
 fun DalielyNavGraph() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+    val reducedMotion = rememberPrefersReducedMotion()
     val showBottomBar = BottomNavItem.entries.any { item ->
         currentDestination?.hierarchy?.any { it.route == item.screen.route } == true
     }
+    val openSettings = { navController.navigate(Screen.Settings.route) }
 
     Scaffold(
+        containerColor = DalielyTheme.colors.background,
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
-                    BottomNavItem.entries.forEach { item ->
-                        val selected = currentDestination?.hierarchy?.any { it.route == item.screen.route } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                navController.navigate(item.screen.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(if (selected) item.selectedIcon else item.unselectedIcon, contentDescription = stringResource(item.labelRes)) },
-                            label = { Text(stringResource(item.labelRes)) }
-                        )
+                DalielyBottomNavigation(
+                    items = BottomNavItem.entries,
+                    selectedRoute = currentDestination?.hierarchy?.firstOrNull { destination ->
+                        BottomNavItem.entries.any { it.screen.route == destination.route }
+                    }?.route,
+                    onSelect = { item ->
+                        val route = if (item.screen == Screen.Explore) Screen.Explore.createRoute() else item.screen.route
+                        navController.navigate(route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
-                }
+                )
             }
         }
     ) { innerPadding ->
         NavHost(
             navController = navController,
             startDestination = Screen.Splash.route,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(innerPadding),
+            enterTransition = { if (reducedMotion) EnterTransition.None else fadeIn(animationSpec = tween(220)) },
+            exitTransition = { if (reducedMotion) ExitTransition.None else fadeOut(animationSpec = tween(140)) },
+            popEnterTransition = { if (reducedMotion) EnterTransition.None else fadeIn(animationSpec = tween(220)) },
+            popExitTransition = { if (reducedMotion) ExitTransition.None else fadeOut(animationSpec = tween(140)) }
         ) {
             composable(Screen.Splash.route) {
                 SplashScreen(onFinished = {
@@ -72,7 +85,9 @@ fun DalielyNavGraph() {
             composable(Screen.Home.route) {
                 HomeScreen(
                     onOpenSearch = { navController.navigate(Screen.Search.route) },
-                    onOpenExplore = { navController.navigate(Screen.Explore.route) },
+                    onOpenExplore = { navController.navigate(Screen.Explore.createRoute()) },
+                    onOpenPlanner = { navController.navigate(Screen.Planner.route) },
+                    onOpenSettings = openSettings,
                     onOpenCategories = { cat, lat, lon -> navController.navigate(Screen.Categories.createRoute(cat, lat, lon)) },
                     onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) }
                 )
@@ -92,6 +107,8 @@ fun DalielyNavGraph() {
                     focusLat = lat,
                     focusLon = lon,
                     focusName = name,
+                    onOpenSearch = { navController.navigate(Screen.Search.route) },
+                    onOpenSettings = openSettings,
                     onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) }
                 )
             }
@@ -137,7 +154,8 @@ fun DalielyNavGraph() {
             composable(Screen.Planner.route) {
                 PlannerScreen(
                     onOpenRoute = { tripId -> navController.navigate(Screen.RouteDetails.createRoute(tripId)) },
-                    onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) }
+                    onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) },
+                    onOpenSettings = openSettings
                 )
             }
             composable(
@@ -151,10 +169,13 @@ fun DalielyNavGraph() {
                 RouteDetailsScreen(tripId = tripId, onBack = { navController.popBackStack() })
             }
             composable(Screen.Favorites.route) {
-                FavoritesScreen(onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) })
+                FavoritesScreen(
+                    onOpenPlace = { id -> navController.navigate(Screen.PlaceDetails.createRoute(id)) },
+                    onOpenSettings = openSettings
+                )
             }
             composable(Screen.Settings.route) {
-                SettingsScreen()
+                SettingsScreen(onBack = { navController.popBackStack() })
             }
         }
     }

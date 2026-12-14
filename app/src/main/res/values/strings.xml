@@ -162,4 +162,32 @@
     <string name="location_permission_rationale">Daliely needs your location to show nearby places and distances. You can also search manually without granting permission.</string>
     <string name="grant_permission">Grant permission</string>
     <string name="not_now">Not now</string>
+
+    <!-- Redesign additions -->
+    <string name="clear_search">Clear search</string>
+    <string name="filter_categories">Filter by category</string>
+    <string name="clear_filter">Clear</string>
+    <string name="apply">Apply</string>
+    <string name="category_other">Other places</string>
+    <string name="home_greeting">Where to next?</string>
+    <string name="home_featured">Featured destinations</string>
+    <string name="home_popular">Popular nearby</string>
+    <string name="home_experiences">Explore by interest</string>
+    <string name="home_trip_plan">Your trip plan</string>
+    <string name="home_view_trip">View trip</string>
+    <string name="home_current_location">Current location</string>
+    <string name="home_location_unknown">Location not set</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear_recent">Clear recent</string>
+    <string name="place_overview">Overview</string>
+    <string name="place_location">Location</string>
+    <string name="trip_overview">Trip overview</string>
+    <string name="trip_destinations">Destinations</string>
+    <string name="trip_add_destination">Add destination</string>
+    <string name="route_summary">Route summary</string>
+    <string name="route_mode">Travel mode</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_text">Daliely stores your language, theme, favorites and trips on this device. Location is used only while you are in the app.</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
 </resources>

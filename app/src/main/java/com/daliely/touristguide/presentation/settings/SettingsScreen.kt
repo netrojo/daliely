@@ -1,22 +1,38 @@
 package com.daliely.touristguide.presentation.settings
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.daliely.touristguide.R
 import com.daliely.touristguide.domain.model.AppLanguage
 import com.daliely.touristguide.domain.model.ThemeMode
+import com.daliely.touristguide.presentation.components.CategoryChip
+import com.daliely.touristguide.presentation.components.DalielyTopBar
+import com.daliely.touristguide.presentation.components.SecondaryButton
+import com.daliely.touristguide.presentation.components.SettingsGroupCard
+import com.daliely.touristguide.presentation.theme.DalielySpacing
+import com.daliely.touristguide.presentation.theme.DalielyTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel()
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val cacheClearedMsg = stringResource(R.string.settings_cache_cleared)
@@ -29,7 +45,13 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) },
+        topBar = {
+            DalielyTopBar(
+                title = stringResource(R.string.settings_title),
+                subtitle = stringResource(R.string.app_name),
+                onBack = onBack
+            )
+        },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
         Column(
@@ -37,74 +59,158 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                 .padding(padding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(
+                    horizontal = DalielySpacing.Md,
+                    vertical = DalielySpacing.Sm
+                ),
+            verticalArrangement = Arrangement.spacedBy(DalielySpacing.Md)
         ) {
-            SettingsCard(title = stringResource(R.string.settings_language)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_language),
+                icon = Icons.Filled.Language
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DalielySpacing.Sm)) {
+                    CategoryChip(
+                        label = stringResource(R.string.settings_language_ar),
+                        icon = Icons.Filled.Language,
                         selected = state.language == AppLanguage.AR,
                         onClick = { viewModel.setLanguage(AppLanguage.AR) },
-                        label = { Text(stringResource(R.string.settings_language_ar)) }
+                        modifier = Modifier.weight(1f)
                     )
-                    FilterChip(
+                    CategoryChip(
+                        label = stringResource(R.string.settings_language_en),
+                        icon = Icons.Filled.Language,
                         selected = state.language == AppLanguage.EN,
                         onClick = { viewModel.setLanguage(AppLanguage.EN) },
-                        label = { Text(stringResource(R.string.settings_language_en)) }
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
 
-            SettingsCard(title = stringResource(R.string.settings_theme)) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ThemeOption(stringResource(R.string.settings_theme_system), state.themeMode == ThemeMode.SYSTEM) { viewModel.setThemeMode(ThemeMode.SYSTEM) }
-                    ThemeOption(stringResource(R.string.settings_theme_light), state.themeMode == ThemeMode.LIGHT) { viewModel.setThemeMode(ThemeMode.LIGHT) }
-                    ThemeOption(stringResource(R.string.settings_theme_dark), state.themeMode == ThemeMode.DARK) { viewModel.setThemeMode(ThemeMode.DARK) }
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_theme),
+                icon = Icons.Filled.Palette
+            ) {
+                ThemeOption(
+                    label = stringResource(R.string.settings_theme_system),
+                    selected = state.themeMode == ThemeMode.SYSTEM,
+                    onClick = { viewModel.setThemeMode(ThemeMode.SYSTEM) }
+                )
+                ThemeOption(
+                    label = stringResource(R.string.settings_theme_light),
+                    selected = state.themeMode == ThemeMode.LIGHT,
+                    onClick = { viewModel.setThemeMode(ThemeMode.LIGHT) }
+                )
+                ThemeOption(
+                    label = stringResource(R.string.settings_theme_dark),
+                    selected = state.themeMode == ThemeMode.DARK,
+                    onClick = { viewModel.setThemeMode(ThemeMode.DARK) }
+                )
+            }
+
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_privacy),
+                icon = Icons.Filled.Shield
+            ) {
+                Text(
+                    stringResource(R.string.settings_privacy_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = DalielyTheme.colors.textSecondary
+                )
+                Spacer(Modifier.height(DalielySpacing.Sm))
+                Text(
+                    stringResource(R.string.location_permission_rationale),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = DalielyTheme.colors.textSecondary
+                )
+            }
+
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_api_key_status),
+                icon = Icons.Filled.Info
+            ) {
+                val configured = state.apiKeyConfigured
+                val status = stringResource(
+                    if (configured) R.string.settings_api_key_configured else R.string.settings_api_key_missing
+                )
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = if (configured) DalielyTheme.colors.secondaryContainer else DalielyTheme.colors.error.copy(alpha = 0.12f)
+                ) {
+                    Text(
+                        status,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = if (configured) DalielyTheme.colors.onSecondaryContainer else DalielyTheme.colors.error,
+                        modifier = Modifier.padding(horizontal = DalielySpacing.Sm, vertical = DalielySpacing.Xxs)
+                    )
+                }
+                if (!configured) {
+                    Spacer(Modifier.height(DalielySpacing.Sm))
+                    Text(
+                        stringResource(R.string.missing_api_key_message),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = DalielyTheme.colors.textSecondary
+                    )
                 }
             }
 
-            SettingsCard(title = stringResource(R.string.settings_api_key_status)) {
-                val text = if (state.apiKeyConfigured) stringResource(R.string.settings_api_key_configured) else stringResource(R.string.settings_api_key_missing)
-                val color = if (state.apiKeyConfigured) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                Text(text, color = color, style = MaterialTheme.typography.bodyLarge)
-                if (!state.apiKeyConfigured) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.missing_api_key_message), style = MaterialTheme.typography.bodySmall)
-                }
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_about),
+                icon = Icons.Filled.Info
+            ) {
+                Text(
+                    stringResource(R.string.settings_about_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = DalielyTheme.colors.textSecondary
+                )
             }
 
-            SettingsCard(title = stringResource(R.string.settings_about)) {
-                Text(stringResource(R.string.settings_about_text), style = MaterialTheme.typography.bodyMedium)
-            }
-            SettingsCard(title = stringResource(R.string.settings_data_sources)) {
-                Text(stringResource(R.string.settings_data_sources_text), style = MaterialTheme.typography.bodyMedium)
-            }
-            SettingsCard(title = stringResource(R.string.settings_attribution)) {
-                Text(stringResource(R.string.settings_attribution_text), style = MaterialTheme.typography.bodyMedium)
+            SettingsGroupCard(
+                title = stringResource(R.string.settings_data_sources),
+                icon = Icons.Filled.Info
+            ) {
+                Text(
+                    stringResource(R.string.settings_data_sources_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = DalielyTheme.colors.textSecondary
+                )
+                Spacer(Modifier.height(DalielySpacing.Sm))
+                Text(
+                    stringResource(R.string.settings_attribution_text),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = DalielyTheme.colors.textSecondary
+                )
             }
 
-            OutlinedButton(onClick = { viewModel.clearCache() }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.settings_clear_cache))
-            }
+            SecondaryButton(
+                text = stringResource(R.string.settings_clear_cache),
+                onClick = { viewModel.clearCache() },
+                modifier = Modifier.fillMaxWidth(),
+                leadingIcon = Icons.Filled.DeleteSweep
+            )
         }
     }
 }
 
 @Composable
-private fun SettingsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(8.dp))
-            content()
-        }
-    }
-}
-
-@Composable
-private fun ThemeOption(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+private fun ThemeOption(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = DalielySpacing.Xxs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         RadioButton(selected = selected, onClick = onClick)
-        Text(label, modifier = Modifier.padding(start = 4.dp))
+        Spacer(Modifier.width(DalielySpacing.Xs))
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = DalielyTheme.colors.textPrimary
+        )
     }
 }

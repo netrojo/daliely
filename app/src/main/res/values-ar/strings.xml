@@ -150,4 +150,32 @@
     <string name="location_permission_rationale">يحتاج دليلي إلى موقعك لعرض الأماكن القريبة والمسافات. يمكنك أيضًا البحث يدويًا بدون منح الإذن.</string>
     <string name="grant_permission">منح الإذن</string>
     <string name="not_now">ليس الآن</string>
+
+    <!-- Redesign additions -->
+    <string name="clear_search">مسح البحث</string>
+    <string name="filter_categories">تصفية حسب الفئة</string>
+    <string name="clear_filter">مسح</string>
+    <string name="apply">تطبيق</string>
+    <string name="category_other">أماكن أخرى</string>
+    <string name="home_greeting">إلى أين التالي؟</string>
+    <string name="home_featured">وجهات مميزة</string>
+    <string name="home_popular">الأكثر شيوعًا قربك</string>
+    <string name="home_experiences">استكشف حسب الاهتمام</string>
+    <string name="home_trip_plan">خطة رحلتك</string>
+    <string name="home_view_trip">عرض الرحلة</string>
+    <string name="home_current_location">الموقع الحالي</string>
+    <string name="home_location_unknown">لم يُحدد الموقع</string>
+    <string name="search_recent">عمليات البحث الأخيرة</string>
+    <string name="search_clear_recent">مسح الأخيرة</string>
+    <string name="place_overview">نظرة عامة</string>
+    <string name="place_location">الموقع</string>
+    <string name="trip_overview">ملخص الرحلة</string>
+    <string name="trip_destinations">الوجهات</string>
+    <string name="trip_add_destination">إضافة وجهة</string>
+    <string name="route_summary">ملخص المسار</string>
+    <string name="route_mode">وسيلة التنقل</string>
+    <string name="settings_privacy">الخصوصية</string>
+    <string name="settings_privacy_text">يحفظ دليلي لغتك ومظهرك ومفضلتك ورحلاتك على هذا الجهاز. يُستخدم الموقع أثناء استخدام التطبيق فقط.</string>
+    <string name="zoom_in">تكبير</string>
+    <string name="zoom_out">تصغير</string>
 </resources>

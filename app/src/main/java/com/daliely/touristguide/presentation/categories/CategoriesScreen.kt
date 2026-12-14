@@ -1,12 +1,10 @@
 package com.daliely.touristguide.presentation.categories
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -17,6 +15,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.daliely.touristguide.R
 import com.daliely.touristguide.domain.model.PlaceCategory
 import com.daliely.touristguide.presentation.components.*
+import com.daliely.touristguide.presentation.theme.DalielySpacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,7 +28,6 @@ fun CategoriesScreen(
     viewModel: CategoriesViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-
     val categories = listOf(
         PlaceCategory.ATTRACTIONS, PlaceCategory.HISTORIC, PlaceCategory.MUSEUMS,
         PlaceCategory.PARKS, PlaceCategory.RESTAURANTS, PlaceCategory.CAFES,
@@ -40,42 +38,71 @@ fun CategoriesScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.categories_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back)) } }
+            DalielyTopBar(
+                title = stringResource(R.string.categories_title),
+                subtitle = categoryLabel(state.selectedCategory),
+                onBack = onBack
             )
         }
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                categories.forEach { cat ->
-                    FilterChip(
-                        selected = state.selectedCategory == cat,
-                        onClick = { viewModel.selectCategory(cat) },
-                        label = { Text(categoryLabel(cat)) }
-                    )
+        LazyColumn(
+            modifier = Modifier.padding(padding).fillMaxSize(),
+            contentPadding = PaddingValues(
+                horizontal = DalielySpacing.Md,
+                vertical = DalielySpacing.Sm
+            ),
+            verticalArrangement = Arrangement.spacedBy(DalielySpacing.Md)
+        ) {
+            if (!state.apiKeyConfigured) {
+                item { ApiKeyWarning() }
+            }
+
+            item {
+                SectionHeader(title = stringResource(R.string.home_categories))
+                Spacer(Modifier.height(DalielySpacing.Xs))
+                categories.chunked(3).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DalielySpacing.Xs)
+                    ) {
+                        row.forEach { category ->
+                            CategoryTile(
+                                label = categoryLabel(category),
+                                icon = categoryIcon(category),
+                                selected = state.selectedCategory == category,
+                                onClick = { viewModel.selectCategory(category) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(DalielySpacing.Xs))
                 }
             }
 
+            item { SectionHeader(title = stringResource(R.string.search_results)) }
+
             when {
-                !state.apiKeyConfigured -> ErrorBlock(stringResource(R.string.missing_api_key_message))
-                state.needsLocation -> EmptyBlock(stringResource(R.string.home_use_my_location))
-                state.isLoading -> LoadingBlock()
-                state.error != null -> ErrorBlock(state.error!!, onRetry = { viewModel.load() })
-                state.places.isEmpty() -> EmptyBlock(stringResource(R.string.no_results))
-                else -> LazyColumn(
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(state.places, key = { it.id }) { place ->
-                        PlaceCard(place = place, onClick = {
+                state.needsLocation -> item {
+                    EmptyState(
+                        message = stringResource(R.string.home_use_my_location),
+                        icon = Icons.Filled.Place
+                    )
+                }
+                state.isLoading -> item { LoadingState() }
+                state.error != null -> item {
+                    ErrorState(message = state.error!!, onRetry = { viewModel.load() })
+                }
+                state.places.isEmpty() -> item {
+                    EmptyState(message = stringResource(R.string.no_results))
+                }
+                else -> items(state.places, key = { it.id }) { place ->
+                    PlaceListItem(
+                        place = place,
+                        onClick = {
                             viewModel.onPlaceOpened(place)
                             onOpenPlace(place.id)
-                        })
-                    }
+                        }
+                    )
                 }
             }
         }

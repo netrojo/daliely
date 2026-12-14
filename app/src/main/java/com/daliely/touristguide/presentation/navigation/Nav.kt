@@ -51,6 +51,5 @@ enum class BottomNavItem(
     Home(Screen.Home, R.string.nav_home, Icons.Filled.Home, Icons.Outlined.Home),
     Explore(Screen.Explore, R.string.nav_explore, Icons.Filled.Explore, Icons.Outlined.Explore),
     Planner(Screen.Planner, R.string.nav_planner, Icons.Filled.Route, Icons.Outlined.Route),
-    Favorites(Screen.Favorites, R.string.nav_favorites, Icons.Filled.Favorite, Icons.Outlined.FavoriteBorder),
-    Settings(Screen.Settings, R.string.nav_settings, Icons.Filled.Settings, Icons.Outlined.Settings)
+    Favorites(Screen.Favorites, R.string.nav_favorites, Icons.Filled.Favorite, Icons.Outlined.FavoriteBorder)
 }
